@@ -1,3 +1,4 @@
+
 /* ==========================================
    BLEU4 2027 - MISSIONS
    Missions + présences + archives automatiques
@@ -122,7 +123,9 @@ export function isUserConcerned(mission, user) {
 
     if (
         !concerned ||
-        ["Tous", "tous", "TOUS"].includes(concerned)
+        ["Tous", "tous", "TOUS"].includes(
+            String(concerned).trim()
+        )
     ) {
         return true;
     }
@@ -238,14 +241,50 @@ function formatDate(iso) {
     return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
 
+
+// ==========================================
+// LIBELLE DU PERSONNEL CONCERNE
+// ==========================================
+
 function getGroupLabel(mission) {
 
-    if (!mission.group) return "ANCIENNE MISSION";
+    const concerned = mission.concerned;
 
-    if (mission.group === "all") return "TOUS GROUPES";
+    // Si des personnels sont nommément désignés,
+    // afficher directement leurs noms.
+    if (Array.isArray(concerned) && concerned.length > 0) {
 
+        const names = concerned
+            .map(name => String(name).trim())
+            .filter(Boolean);
+
+        if (names.length) {
+            return names.join(", ").toUpperCase();
+        }
+    }
+
+    if (
+        typeof concerned === "string" &&
+        concerned.trim() !== "" &&
+        !["Tous", "tous", "TOUS"].includes(concerned.trim())
+    ) {
+        return concerned
+            .split(/[,;\n]+/)
+            .map(name => name.trim())
+            .filter(Boolean)
+            .join(", ")
+            .toUpperCase();
+    }
+
+    // Mission concernant toute la section
+    if (!mission.group || mission.group === "all") {
+        return "TOUS";
+    }
+
+    // Mission concernant un groupe déterminé
     return `GROUPE ${mission.group}`;
 }
+
 
 function getMissionDateLabel(mission) {
 
@@ -259,6 +298,8 @@ function getMissionDateLabel(mission) {
 function getElement(id) {
     return document.getElementById(id);
 }
+
+
 /* ==========================================
    8. TRI DES MISSIONS
 ========================================== */
@@ -548,6 +589,8 @@ function renderResponses(mission, user) {
         </div>
     `;
 }
+
+
 /* ==========================================
    14. PATRACDR
 ========================================== */
@@ -598,8 +641,19 @@ function renderMissionCard(mission, user, overlapMap = new Map()) {
 
     const canManage = canManageMission(mission, user);
     const overlapColor = overlapMap.get(String(mission.id));
+
+    // Remplace le texte CHEVAUCHEMENT par
+    // le personnel concerné par la mission.
+    const concernedLabel = getGroupLabel(mission);
+
     const overlapBadge = overlapColor
-        ? `<span class="mission-overlap-badge overlap-color-${overlapColor}" title="Mission en chevauchement">CHEVAUCHEMENT</span>`
+        ? `
+            <span
+                class="mission-overlap-badge overlap-color-${overlapColor}"
+                title="Personnel concerné">
+                ${escapeHTML(concernedLabel)}
+            </span>
+        `
         : "";
 
     const description = mission.description
@@ -655,9 +709,6 @@ function renderMissionCard(mission, user, overlapMap = new Map()) {
 
                     <div class="mission-summary-meta">
                         ${overlapBadge}
-                        <span class="mission-group">
-                            ${getGroupLabel(mission)}
-                        </span>
                     </div>
 
                 </summary>
@@ -800,6 +851,8 @@ function attachMissionEvents(container, missions, user) {
         });
     });
 }
+
+
 /* ==========================================
    17. MODIFICATION D'UNE MISSION
 ========================================== */
