@@ -1,23 +1,25 @@
 
-/* ==========================================
-   BLEU4 2027
+/* ==================================================
+   BLEU4 2027 - STYLE COMPLET
    THEME MILITAIRE NOIR / JAUNE
-========================================== */
+================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&display=swap');
+
+/* VARIABLES */
 :root {
     --bg: #0d0d0d;
     --panel: #1b1b1b;
     --panel-alt: #242424;
     --border: #3a3a3a;
-
     --gold: #F2C230;
     --gold-dark: #c79a1e;
-
     --text: #f5f1e6;
     --text-muted: #a8a296;
-
     --olive: #55672f;
     --danger: #8b1e1e;
+    --success: #277443;
+    --blue: #245a83;
 }
 
 * {
@@ -27,10 +29,15 @@
     font-family: 'Oswald', Arial, Helvetica, sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
+    font-size: 15px;
 }
 
 h1, h2, h3, h4 {
@@ -38,4 +45,813 @@ h1, h2, h3, h4 {
     letter-spacing: 1px;
 }
 
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
 .hidden {
+    display: none !important;
+}
+
+/* ==================================================
+   CONNEXION
+================================================== */
+
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 6px solid var(--gold);
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-logo img {
+    width: 140px;
+    height: 140px;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+.login-logo h1 {
+    color: var(--gold);
+    font-size: 42px;
+}
+
+.login-logo p {
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.login-panel h2 {
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--gold-dark);
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text);
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    background: #101010;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--gold);
+}
+
+.login-error {
+    color: #ff7777;
+    min-height: 22px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.login-footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+#commandNameBox {
+    margin-bottom: 16px;
+}
+
+#commandNameBox label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+#commandNameBox input {
+    width: 100% !important;
+    min-height: 43px;
+    padding: 10px 12px;
+    background: #101010;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+/* ==================================================
+   BOUTONS
+================================================== */
+
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-success,
+.btn-warning {
+    display: inline-block;
+    width: 100%;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    text-align: center;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #111;
+}
+
+.btn-primary:hover {
+    background: var(--gold-dark);
+}
+
+.btn-secondary {
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+}
+
+.btn-secondary:hover {
+    background: #444;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-success {
+    background: var(--success);
+    color: white;
+}
+
+.btn-warning {
+    background: var(--gold);
+    color: #111;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* ==================================================
+   APPLICATION GENERALE
+================================================== */
+
+.app-page {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.app-container,
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px;
+}
+
+header,
+.app-header {
+    background: #151515;
+    border-bottom: 3px solid var(--gold);
+    padding: 15px;
+}
+
+header h1,
+.app-header h1 {
+    color: var(--gold);
+    font-size: 30px;
+}
+
+header p,
+.app-header p {
+    color: var(--text-muted);
+}
+
+main {
+    width: 100%;
+}
+
+section {
+    margin-bottom: 20px;
+}
+
+.card,
+.panel,
+.content-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 16px;
+    margin-bottom: 15px;
+}
+
+.card h2,
+.panel h2,
+.content-card h2 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+/* ==================================================
+   TITRES ET SEPARATEURS
+================================================== */
+
+.section-title {
+    color: var(--gold);
+    font-size: 25px;
+    margin: 20px 0 12px;
+    padding-bottom: 7px;
+    border-bottom: 2px solid var(--gold-dark);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 15px 0;
+}
+
+/* ==================================================
+   FORMULAIRES APPLICATION
+================================================== */
+
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+.app-page input,
+.app-page select,
+.app-page textarea {
+    background: #101010;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 9px;
+}
+
+.app-page textarea {
+    width: 100%;
+    min-height: 80px;
+    resize: vertical;
+}
+
+.app-page input:focus,
+.app-page select:focus,
+.app-page textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.app-page label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-muted);
+}
+
+.app-page .form-group {
+    margin-bottom: 14px;
+}
+
+/* ==================================================
+   CALENDRIER
+================================================== */
+
+.calendar,
+#calendar,
+.calendar-container {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 12px;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.calendar-header button {
+    background: var(--gold);
+    color: #111;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 3px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.calendar-day {
+    min-height: 65px;
+    background: #202020;
+    border: 1px solid var(--border);
+    padding: 5px;
+    border-radius: 3px;
+}
+
+.calendar-day.today {
+    border: 2px solid var(--gold);
+}
+
+.calendar-day .day-number {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.calendar-day.empty {
+    background: transparent;
+    border: none;
+}
+
+/* ==================================================
+   MISSIONS
+================================================== */
+
+.mission-card,
+.mission-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 5px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.mission-card h3,
+.mission-item h3 {
+    color: var(--gold);
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.mission-card p,
+.mission-item p {
+    margin: 5px 0;
+    color: var(--text-muted);
+}
+
+.mission-details {
+    padding: 10px 0;
+}
+
+.mission-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.mission-actions button {
+    flex: 1;
+    min-width: 120px;
+}
+
+.mission-date {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.mission-location {
+    color: var(--text-muted);
+}
+
+.mission-overlap,
+.overlap {
+    border-left-color: #d32f2f;
+}
+
+.mission-warning {
+    background: rgba(180, 30, 30, .18);
+    border: 1px solid #8b1e1e;
+    color: #ffaaaa;
+    padding: 10px;
+    border-radius: 4px;
+    margin: 10px 0;
+}
+
+/* ==================================================
+   PRESENCES
+================================================== */
+
+.presence-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.presence-actions button {
+    flex: 1;
+}
+
+.btn-present {
+    background: var(--success);
+    color: white;
+}
+
+.btn-absent {
+    background: var(--danger);
+    color: white;
+}
+
+.present,
+.status-present {
+    color: #65d889;
+    font-weight: bold;
+}
+
+.absent,
+.status-absent {
+    color: #ff7777;
+    font-weight: bold;
+}
+
+.pending,
+.status-pending {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.presence-list {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.presence-list li {
+    padding: 7px;
+    border-bottom: 1px solid var(--border);
+}
+
+.presence-counter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.presence-counter span {
+    padding: 7px 12px;
+    border-radius: 4px;
+    background: #292929;
+}
+
+/* ==================================================
+   PERSONNEL
+================================================== */
+
+.personnel-card,
+.personnel-item {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.personnel-card h3,
+.personnel-item h3 {
+    color: var(--gold);
+}
+
+.personnel-photo {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+}
+
+.personnel-list {
+    list-style: none;
+}
+
+.personnel-list li {
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ==================================================
+   GROUPES ET BADGES
+================================================== */
+
+.group-badge,
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #333;
+    color: var(--text);
+}
+
+.group-1 {
+    border-left: 4px solid #4caf50;
+}
+
+.group-2 {
+    border-left: 4px solid #2196f3;
+}
+
+.group-3 {
+    border-left: 4px solid #ff9800;
+}
+
+/* ==================================================
+   ALERTES ET NOTIFICATIONS
+================================================== */
+
+.alert {
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.alert-warning {
+    background: rgba(242, 194, 48, .15);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.alert-danger {
+    background: rgba(139, 30, 30, .2);
+    border: 1px solid var(--danger);
+    color: #ff9999;
+}
+
+.alert-success {
+    background: rgba(39, 116, 67, .2);
+    border: 1px solid var(--success);
+    color: #8ce5a8;
+}
+
+.notification,
+.notification-banner {
+    background: #292313;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 12px;
+    border-radius: 4px;
+    margin: 10px 0;
+}
+
+/* ==================================================
+   ARCHIVES
+================================================== */
+
+.archive-card,
+.archive-item {
+    background: #181818;
+    border: 1px solid #555;
+    border-left: 4px solid #777;
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.archive-card h3,
+.archive-item h3 {
+    color: var(--text);
+}
+
+/* ==================================================
+   TABLEAUX
+================================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+
+th,
+td {
+    padding: 9px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: #292929;
+    color: var(--gold);
+}
+
+tr:nth-child(even) {
+    background: #171717;
+}
+
+/* ==================================================
+   MODALES
+================================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: rgba(0,0,0,.8);
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    padding: 20px;
+}
+
+.modal-content h2 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+/* ==================================================
+   SPLASH SCREEN
+================================================== */
+
+#splashScreen,
+.splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #0d0d0d;
+}
+
+#splashScreen img,
+.splash-screen img {
+    width: 150px;
+    height: 150px;
+    max-width: 70vw;
+    object-fit: contain;
+}
+
+#splashScreen h1,
+.splash-screen h1 {
+    color: var(--gold);
+    margin-top: 15px;
+}
+
+/* ==================================================
+   UTILITAIRES
+================================================== */
+
+.text-gold {
+    color: var(--gold) !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.gap-10 {
+    gap: 10px;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 768px) {
+    .login-container {
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .login-logo img {
+        width: 110px;
+        height: 110px;
+    }
+
+    .login-logo h1 {
+        font-size: 36px;
+    }
+
+    .app-container,
+    .container {
+        padding: 10px;
+    }
+
+    .calendar-day {
+        min-height: 48px;
+        font-size: 12px;
+    }
+
+    .mission-actions {
+        flex-direction: column;
+    }
+
+    .mission-actions button {
+        width: 100%;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 420px) {
+    .login-page {
+        padding: 10px;
+    }
+
+    .login-container {
+        padding: 15px;
+    }
+
+    .login-logo img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .login-logo h1 {
+        font-size: 32px;
+    }
+}
